@@ -1,0 +1,25 @@
+name: Bootstrap publish
+
+# ONE-TIME first publish with a short-lived token (Trusted Publishing can only
+# be configured on an existing package). After success: configure the Trusted
+# Publisher (GitHub Actions: SmartlyQ/smartlyq-chat-sdk-adapter, publish.yml),
+# then DELETE this workflow and the NPM_TOKEN secret.
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,56 @@
+{
+  "name": "@smartlyqofficial/chat-sdk-adapter",
+  "version": "0.1.0",
+  "description": "Build multi-platform chatbots on the SmartlyQ unified inbox - verified webhooks in, normalized messages to your handlers, replies out.",
+  "keywords": [
+    "smartlyq",
+    "chatbot",
+    "chat-sdk",
+    "webhook",
+    "social-media",
+    "unified-inbox",
+    "dm",
+    "comments"
+  ],
+  "homepage": "https://docs.smartlyq.com/sdks/chat-sdk-adapter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SmartlyQ/smartlyq-chat-sdk-adapter.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@smartlyqofficial/node": "^0.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
